@@ -1,6 +1,6 @@
 {
   "name": "@nitrosend/mcp",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "description": "Nitrosend MCP server: email marketing for AI agents. Newsletters, email campaigns, email automation and transactional emails from Claude, ChatGPT, Cursor and Codex.",
   "keywords": [
     "mcp",
@@ -40,7 +40,8 @@
     "build": "tsc && node scripts/chmod-bin.mjs",
     "prepare": "npm run build",
     "dev": "tsc --watch",
-    "test:bridge": "npm run build && node scripts/bridge-serialization-test.mjs"
+    "test:bridge": "npm run build && node scripts/bridge-serialization-test.mjs",
+    "test:server-json": "node scripts/check-server-json.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
