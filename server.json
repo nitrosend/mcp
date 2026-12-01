@@ -35,7 +35,7 @@
       "environmentVariables": [
         {
           "name": "NITROSEND_API_KEY",
-          "description": "Nitrosend API key (nskey_live_...). Optional: only for the stdio bridge in clients without OAuth. Other clients use the remote server and sign in with OAuth.",
+          "description": "Nitrosend API key (nskey_live_...). The stdio bridge needs this or NITROSEND_BEARER_TOKEN. Not needed when your client connects to the remote server with OAuth.",
           "isRequired": false,
           "isSecret": true,
           "format": "string"
