@@ -3,7 +3,7 @@
   "name": "com.nitrosend/nitrosend",
   "title": "Nitrosend",
   "description": "AI email marketing MCP: newsletters, drip campaigns, email automation, transactional emails+CRM sync",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "websiteUrl": "https://nitrosend.com",
   "icons": [
     {
@@ -27,7 +27,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@nitrosend/mcp",
-      "version": "0.8.4",
+      "version": "0.8.5",
       "transport": {
         "type": "stdio"
       },
@@ -35,8 +35,8 @@
       "environmentVariables": [
         {
           "name": "NITROSEND_API_KEY",
-          "description": "Nitrosend API key for stdio bridge usage (starts with nskey_live_)",
-          "isRequired": true,
+          "description": "Nitrosend API key (nskey_live_...). Optional: only for the stdio bridge in clients without OAuth. Other clients use the remote server and sign in with OAuth.",
+          "isRequired": false,
           "isSecret": true,
           "format": "string"
         },

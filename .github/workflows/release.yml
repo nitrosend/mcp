@@ -46,6 +46,9 @@ jobs:
             exit 1
           fi
 
+      - name: Check the registry entry keeps the hosted OAuth remote
+        run: npm run test:server-json
+
       - name: Install and build
         run: npm ci
 

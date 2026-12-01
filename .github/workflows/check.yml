@@ -1,0 +1,31 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Check the registry entry keeps the hosted OAuth remote
+        run: npm run test:server-json
+
+      - name: Install and build
+        run: npm ci
+
+      - name: Test the stdio bridge
+        run: npm run test:bridge
