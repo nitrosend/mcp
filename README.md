@@ -255,7 +255,7 @@ API key connections are pinned to the API key's account and brand and cannot swi
 
 | Variable | Description |
 | --- | --- |
-| `NITROSEND_API_KEY` | API key (`nskey_live_...`) — for stdio transport |
+| `NITROSEND_API_KEY` | API key (`nskey_live_...`). The stdio bridge needs this or `NITROSEND_BEARER_TOKEN`. Not needed when your client connects to the remote server with OAuth. |
 | `NITROSEND_BEARER_TOKEN` | OAuth bearer token — alternative to API key |
 | `NITROSEND_BRAND_SID` | Optional fixed-brand override for the stdio bridge. Sends `X-Brand-SID` only when set. |
 | `NITROSEND_API_URL` | Override API endpoint (default: `https://api.nitrosend.com/mcp`) |
