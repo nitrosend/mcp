@@ -3,7 +3,7 @@
   "name": "com.nitrosend/nitrosend",
   "title": "Nitrosend",
   "description": "AI email marketing MCP: newsletters, drip campaigns, email automation, transactional emails+CRM sync",
-  "version": "0.8.5",
+  "version": "0.8.6",
   "websiteUrl": "https://nitrosend.com",
   "icons": [
     {
@@ -27,7 +27,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@nitrosend/mcp",
-      "version": "0.8.5",
+      "version": "0.8.6",
       "transport": {
         "type": "stdio"
       },

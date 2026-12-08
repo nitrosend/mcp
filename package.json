@@ -1,6 +1,6 @@
 {
   "name": "@nitrosend/mcp",
-  "version": "0.8.5",
+  "version": "0.8.6",
   "description": "Nitrosend MCP server: email marketing for AI agents. Newsletters, email campaigns, email automation and transactional emails from Claude, ChatGPT, Cursor and Codex.",
   "keywords": [
     "mcp",

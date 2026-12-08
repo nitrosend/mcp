@@ -1,7 +1,10 @@
 name: Release
 
-# Pushing a vX.Y.Z tag publishes that version to npm. The package trusts this
-# workflow through npm trusted publishing, so no npm token is stored here.
+# Pushing a vX.Y.Z tag publishes that version to npm, then to the Official MCP
+# Registry. The package trusts this workflow through npm trusted publishing, so
+# no npm token is stored here. The registry signs in over HTTP with
+# MCP_REGISTRY_PRIVATE_KEY, whose public key is served at
+# https://nitrosend.com/.well-known/mcp-registry-auth.
 
 on:
   workflow_dispatch:
@@ -55,6 +58,16 @@ jobs:
       - name: Test
         run: npm run test:bridge
 
+      - name: Install mcp-publisher
+        run: bash scripts/install-mcp-publisher.sh
+
+      # Registry tokens last five minutes, so this only proves the key works
+      # before npm publishes anything. The registry step signs in again.
+      - name: Check the MCP Registry key
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+        run: ./mcp-publisher login http --domain nitrosend.com
+
       - name: Publish to npm
         run: |
           name="$(node -p 'require("./package.json").name')"
@@ -64,6 +77,30 @@ jobs:
             exit 0
           fi
           npm publish --access public
+
+      - name: Publish to the MCP Registry
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+        run: |
+          server="$(node -p 'require("./server.json").name')"
+          package="$(node -p 'require("./package.json").name')"
+          version="${GITHUB_REF_NAME#v}"
+          if curl --fail --silent --output /dev/null "https://registry.modelcontextprotocol.io/v0/servers/${server/\//%2F}/versions/$version"; then
+            echo "$server $version is already on the MCP Registry"
+            exit 0
+          fi
+          # The registry reads this npm version back, and npm can take a few
+          # minutes to serve a new one.
+          for attempt in $(seq 40); do
+            curl --fail --silent --output /dev/null "https://registry.npmjs.org/${package/\//%2F}/$version" && break
+            if [ "$attempt" -eq 40 ]; then
+              echo "npm still does not serve $package@$version after 10 minutes" >&2
+              exit 1
+            fi
+            sleep 15
+          done
+          ./mcp-publisher login http --domain nitrosend.com
+          ./mcp-publisher publish
 
   publisher_check:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.publisher_check }}
@@ -86,3 +123,12 @@ jobs:
             exit 1
           fi
           echo 'Repository trusted publisher authentication validated; no package or tag was changed.'
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install mcp-publisher
+        run: bash scripts/install-mcp-publisher.sh
+      - name: Validate MCP Registry authentication without publishing
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+        run: ./mcp-publisher login http --domain nitrosend.com
