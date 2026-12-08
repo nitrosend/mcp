@@ -62,7 +62,7 @@ for (const name of CREDENTIAL_VARS) {
   assert.equal(
     envVar.isRequired,
     false,
-    `${name} must be optional so registry galleries default to the OAuth remote`
+    `${name} must be optional: the stdio bridge accepts either ${CREDENTIAL_VARS.join(" or ")}`
   );
 }
 
