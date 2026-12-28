@@ -1,5 +1,7 @@
 # Nitrosend MCP Server: email marketing for AI agents
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-nitrosend-mcp-6dc04142/badge.svg)](https://www.tensorblock.co/mcp/servers/github-nitrosend-mcp-6dc04142)
+
 [Nitrosend](https://nitrosend.com) is an email marketing platform built for AI agents. Connect it to Claude, ChatGPT, Cursor, Codex, VS Code, Windsurf or any MCP client, and your agent writes and sends newsletters, email campaigns, automated email flows and transactional emails, manages your contacts and mailing lists, and reports what worked.
 
 - **Remote MCP server:** `https://api.nitrosend.com/mcp` (Streamable HTTP, OAuth 2.1 sign-in, no API key needed)
